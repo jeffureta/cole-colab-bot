@@ -1,11 +1,29 @@
 """Workflow 4: Private scanned invoices & contracts -> PII-redacted CSV ($0, zero external APIs)."""
 
+import argparse
 import csv
 import json
 import re
 from pathlib import Path
+from typing import Any
 
-from common_colab import build_base_parser, emit_result, ensure_out_dir
+
+def build_base_parser(description: str) -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--input", action="append", default=[], help="Input file path(s)")
+    parser.add_argument("--output-dir", default="./out", help="Output directory")
+    parser.add_argument("--params-json", default="{}", help="JSON-encoded workflow parameters")
+    return parser
+
+
+def emit_result(payload: dict[str, Any]) -> None:
+    print(f"COLE_RESULT_JSON:{json.dumps(payload)}", flush=True)
+
+
+def ensure_out_dir(path_str: str) -> Path:
+    out = Path(path_str)
+    out.mkdir(parents=True, exist_ok=True)
+    return out
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(r"\b(?:\+?\d{1,3}[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b")
