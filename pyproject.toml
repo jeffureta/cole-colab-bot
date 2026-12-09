@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cole-colab-bot"
+version = "0.1.0"
+description = "Strictly $0 Google Colab T4 GPU offload OpenMausBot and stdlib-first Python CLI"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+colab = ["google-colab-cli"]
+
+[project.scripts]
+colectl = "colectl.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["colectl*"]
