@@ -1,0 +1,16 @@
+{
+  "routines": [
+    {
+      "name": "cole-reap-stale-slots",
+      "schedule": "*/30 * * * *",
+      "command": ".venv/bin/colectl slots reap --json",
+      "description": "Reap expired Colab slot leases after crashes or timeouts."
+    },
+    {
+      "name": "cole-inbox-summary",
+      "schedule": "0 9 * * *",
+      "command": ".venv/bin/colectl inbox list --compact",
+      "description": "Daily morning summary of pending files in Cole/data/inbox."
+    }
+  ]
+}
