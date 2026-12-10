@@ -9,7 +9,7 @@ from colectl.db import ColeDatabase
 from colectl.drop_folders import DropFolderManager
 from colectl.models import CommandResult, JobPlan, JobStatus, RuntimeSpec, WorkflowKind
 from colectl.slot_lock import SlotBusyError, SlotLockManager
-from colectl.transport import ColabTransport
+from colectl.transport import ColabTransport, resolve_colab_bin
 from colectl.zero_cost import ZeroCostError, ZeroCostGuard
 
 PAYLOAD_FILES: dict[WorkflowKind, str] = {
@@ -55,7 +55,7 @@ class JobOrchestrator:
                 "python": sys.version.split()[0],
                 "ffmpeg": shutil.which("ffmpeg") is not None,
                 "node": shutil.which("node") is not None,
-                "colab_cli": shutil.which("colab") is not None,
+                "colab_cli": bool(getattr(self.transport, "colab_bin", None) or resolve_colab_bin()),
                 "zero_cost_enforced": True,
                 "allowed_gpus": ["T4", "CPU"],
                 "data_dir": str(self.data_dir),

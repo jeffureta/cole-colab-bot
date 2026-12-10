@@ -77,6 +77,31 @@ class TestPayloadContracts(unittest.TestCase):
                 for flag in ("--input", "--output-dir", "--params-json"):
                     self.assertIn(flag, proc.stdout, f"Missing {flag} in --help output for {name}")
 
+    def test_blender_payload_script_enforces_oidn_agx_and_formats(self) -> None:
+        from colectl.payloads import blender_photoreal
+
+        script = blender_photoreal.build_blender_render_script(
+            {
+                "output_dir": "/tmp/out",
+                "inputs": ["/tmp/model.glb"],
+                "plate_width": 1920,
+                "plate_height": 1080,
+                "plate_samples": 64,
+                "turntable": True,
+                "turntable_width": 1280,
+                "turntable_height": 720,
+                "turntable_fps": 24,
+                "turntable_frames": 72,
+                "turntable_samples": 32,
+            }
+        )
+        self.assertIn("CYCLES", script)
+        self.assertIn("OPENIMAGEDENOISE", script)
+        self.assertIn("AgX", script)
+        self.assertNotIn('denoiser = "OPTIX"', script)
+        for ext in (".blend", ".glb", ".obj", ".fbx", ".stl"):
+            self.assertIn(ext, script)
+
 
 if __name__ == "__main__":
     unittest.main()
