@@ -24,6 +24,7 @@ class TestRunnerAndCli(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertTrue(res["ok"])
             self.assertTrue(res["data"]["zero_cost_enforced"])
+            self.assertTrue(res["data"]["colab_cli"])
 
             code2, res2 = self._run_cli(["inbox", "list"], data_dir)
             self.assertEqual(code2, 0)
